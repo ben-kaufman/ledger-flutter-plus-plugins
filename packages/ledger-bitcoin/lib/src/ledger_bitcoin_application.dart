@@ -48,7 +48,7 @@ class BitcoinLedgerApp {
       path: bipPath,
       accountXPub: accountXPub,
       masterFingerprint: masterFingerprint,
-      descrTempl: "wpkh(@0)",
+      descrTempl: "pkh(@0)",
       display: display,
     );
     return [addr.toAsciiString()];
@@ -159,7 +159,7 @@ class BitcoinLedgerApp {
 
     return _signPsbt(
         psbt: psbt,
-        walletPolicy: NativeSegwitWalletPolicy(
+        walletPolicy: LegacyWalletPolicy(
             [createKey(masterFingerprint, bipPath.hardenedPath, accountXPub)]));
   }
 
